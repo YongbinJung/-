@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hand Type Field</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="stage" aria-label="웹캠 손동작 인식 인터랙티브 타이포그래피">
+      <canvas id="typeCanvas"></canvas>
+
+      <video id="inputVideo" playsinline muted></video>
+
+      <section class="control-panel" aria-label="타이포그래피 설정">
+        <div class="panel-head">
+          <p>HAND TYPE FIELD</p>
+          <span id="trackingState">camera idle</span>
+        </div>
+
+        <label class="field">
+          <span>Text</span>
+          <textarea id="textInput" rows="4" spellcheck="false">HOC
+CHE.
+WENIGS-
+PICCOLA LINGUA
+DER TEXT WIRD FLUID
+LA LETTURA SI MUOVE
+NOTHING IS STILL
+ABER ALLES REAGIERT
+POLY. WE ONE.
+SILENZIO / MOTION</textarea>
+        </label>
+
+        <div class="control-row">
+          <label class="field">
+            <span>Font</span>
+            <select id="fontSelect">
+              <option value="Pretendard, system-ui, sans-serif">Pretendard</option>
+              <option value="'IBM Plex Mono', 'Courier New', monospace">IBM Plex Mono</option>
+              <option value="'Courier New', Courier, monospace">Courier</option>
+              <option value="'Lucida Console', Monaco, monospace">Lucida Mono</option>
+              <option value="'Cascadia Mono', Consolas, monospace">Cascadia</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Layout</span>
+            <select id="layoutSelect">
+              <option value="dense">Dense</option>
+              <option value="columns">Columns</option>
+              <option value="floor">Floor</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="slider-grid">
+          <label class="field">
+            <span>Density</span>
+            <input id="densityRange" type="range" min="120" max="320" value="245" />
+          </label>
+          <label class="field">
+            <span>Force</span>
+            <input id="forceRange" type="range" min="40" max="170" value="112" />
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="cameraButton" type="button">Start Camera</button>
+          <button id="resetButton" type="button" class="quiet">Reset</button>
+        </div>
+      </section>
+
+      <div class="gesture-readout" aria-hidden="true">
+        <span id="gestureLabel">NO HAND</span>
+      </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
